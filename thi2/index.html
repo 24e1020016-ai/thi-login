@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trang chủ — Demo</title>
+  <style>
+    :root{
+      --bg:#081226; --card:#071428; --accent:#6ee7b7; --muted:#9aa6b2;
+      font-family: Inter, Roboto, system-ui, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#04101a,#081226);color:#eaf6f1;}
+    header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid rgba(255,255,255,0.03);}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent), #10b981);color:#022;font-weight:700;}
+    h1{font-size:18px;margin:0}
+    .user{color:var(--muted);font-size:13px}
+    main{padding:28px;max-width:1000px;margin:20px auto;display:grid;gap:18px;}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 8px 24px rgba(2,6,23,0.6);}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .stat{padding:16px;background:rgba(255,255,255,0.02);border-radius:10px}
+    .logout{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:8px;cursor:pointer}
+    footer{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">DB</div>
+      <div>
+        <h1>Trang chủ</h1>
+        <div class="user" id="userEmail">Xin chào, …</div>
+      </div>
+    </div>
+    <div>
+      <button id="logoutBtn" class="logout">Đăng xuất</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Thông tin nhanh</h2>
+      <p id="welcome" style="color:var(--muted)">Đang tải...</p>
+    </section>
+
+    <section class="card">
+      <h2>Tổng quan</h2>
+      <div class="grid">
+        <div class="stat"><h3>Hoạt động</h3><p>Đăng nhập thành công!</p></div>
+        <div class="stat"><h3>Dự án</h3><p>Không có dự án demo.</p></div>
+        <div class="stat"><h3>Cấu hình</h3><p>Cài đặt demo.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Demo — Phiên lưu trong sessionStorage hoặc localStorage.
+  </footer>
+
+  <script>
+    function requireLogin() {
+      const logged = sessionStorage.getItem('logged') === 'true' || localStorage.getItem('logged') === 'true';
+      if (!logged) {
+        window.location.href = 'login.html';
+        return null;
+      }
+      return localStorage.getItem('user') || sessionStorage.getItem('user') || 'Người dùng';
+    }
+
+    const user = requireLogin();
+    if (user) {
+      document.getElementById('userEmail').textContent = user;
+      document.getElementById('welcome').textContent = `Xin chào ${user}! Chào mừng đến trang chủ.`;
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.clear(); localStorage.clear();
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

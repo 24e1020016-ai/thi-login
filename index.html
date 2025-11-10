@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Đăng nhập — Demo</title>
+  <style>
+    :root {
+      --bg:#0f1724; --card:#0b1220; --accent:#6ee7b7; --muted:#9aa6b2;
+      --danger:#ff6b6b; --glass: rgba(255,255,255,0.03);
+      font-family: Inter, Roboto, system-ui, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center;
+      background:linear-gradient(180deg,#071124 0%, #0b1b2b 100%);
+      color:#e6eef6; padding:24px;
+    }
+    .container{
+      width:100%; max-width:420px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px; padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    header{display:flex; gap:12px; align-items:center; margin-bottom:18px}
+    .logo{
+      width:48px; height:48px; border-radius:10px; display:grid; place-items:center;
+      background:linear-gradient(135deg,var(--accent),#34d399);
+      color:#022; font-weight:700; font-size:18px;
+      box-shadow: 0 6px 18px rgba(52,211,153,0.12);
+    }
+    h1{font-size:20px; margin:0}
+    p.lead{margin:4px 0 12px; color:var(--muted); font-size:13px}
+    form{display:flex; flex-direction:column; gap:12px}
+    label{font-size:13px; color:var(--muted)}
+    input[type="text"], input[type="password"]{
+      width:100%; padding:12px 14px; border-radius:8px;
+      border:1px solid rgba(255,255,255,0.04);
+      background:var(--glass); color:inherit; outline:none; font-size:14px;
+      transition: box-shadow .12s, transform .08s;
+    }
+    input:focus{ box-shadow: 0 6px 18px rgba(52,211,153,0.06); transform: translateY(-1px); }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px; border-radius:10px; border:none; cursor:pointer;
+      background: linear-gradient(90deg,var(--accent), #10b981);
+      color:#022; font-weight:700; box-shadow: 0 8px 20px rgba(16,185,129,0.12);
+    }
+    .btn.secondary{
+      background: transparent; color:var(--muted);
+      border:1px solid rgba(255,255,255,0.04); box-shadow:none; font-weight:600;
+    }
+    .error{color:var(--danger); font-weight:600; font-size:13px; margin-top:6px}
+    .small{font-size:12px; color:var(--muted)}
+    footer{margin-top:12px; text-align:center; color:var(--muted); font-size:12px;}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="logo">DB</div>
+      <div>
+        <h1>Đăng nhập</h1>
+        <p class="lead">Nhập tài khoản demo để vào trang chủ.</p>
+      </div>
+    </header>
+
+    <form id="loginForm" novalidate>
+      <label for="username">Email</label>
+      <input id="username" type="text" placeholder="thigmail.com" required />
+
+      <label for="password">Mật khẩu</label>
+      <input id="password" type="password" placeholder="31082006" required />
+
+      <label class="small">
+        <input id="remember" type="checkbox" /> Ghi nhớ đăng nhập
+      </label>
+
+      <button class="btn" type="submit">Đăng nhập</button>
+      <div id="msg"></div>
+
+      <footer>
+        Demo: <b>thigmail.com</b> / <b>31082006</b>
+      </footer>
+    </form>
+  </main>
+
+  <script>
+    const DEMO_USER = { username: 'thigmail.com', password: '31082006' };
+    const loginForm = document.getElementById('loginForm');
+    const msg = document.getElementById('msg');
+
+    // Nếu đã login thì vào luôn
+    if (localStorage.getItem('logged') === 'true' || sessionStorage.getItem('logged') === 'true') {
+      window.location.href = 'thi2/index.html';
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      const remember = document.getElementById('remember').checked;
+
+      msg.textContent = '';
+
+      if (u === DEMO_USER.username && p === DEMO_USER.password) {
+        const store = remember ? localStorage : sessionStorage;
+        store.setItem('logged', 'true');
+        store.setItem('user', DEMO_USER.username);
+
+        msg.innerHTML = '<div style="color:var(--accent);font-weight:600;">Đăng nhập thành công! Đang chuyển...</div>';
+        setTimeout(() => window.location.href = 'thi2/index.html', 700);
+      } else {
+        msg.innerHTML = '<div class="error">Sai tài khoản hoặc mật khẩu.</div>';
+      }
+    });
+  </script>
+</body>
+</html>
